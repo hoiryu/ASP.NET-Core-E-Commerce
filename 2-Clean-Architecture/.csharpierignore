@@ -1,3 +1,4 @@
 obj/
 bin/
-*.g.cs**/Migrations/
+*.g.cs
+**/Migrations/
