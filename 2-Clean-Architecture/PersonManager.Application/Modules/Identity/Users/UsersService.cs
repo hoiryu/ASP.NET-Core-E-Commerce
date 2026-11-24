@@ -1,16 +1,18 @@
-using PersonManager.Core.Common.Exceptions;
-using PersonManager.Core.Common.Helpers;
-using PersonManager.Core.Common.Logging;
-using PersonManager.Core.Common.Queries;
-using PersonManager.Core.Modules.Identity.Countries;
-using PersonManager.Core.Modules.Identity.Users.Dtos;
+using PersonManager.Application.Common.Exceptions;
+using PersonManager.Application.Common.Helpers;
+using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Common.Logging;
+using PersonManager.Application.Common.Queries;
+using PersonManager.Application.Modules.Identity.Countries;
+using PersonManager.Application.Modules.Identity.Users.Dtos;
 using PersonManager.Domain.Modules.Identity.Users;
 
-namespace PersonManager.Core.Modules.Identity.Users;
+namespace PersonManager.Application.Modules.Identity.Users;
 
 public class UsersService(
 	IUsersRepository _usersRepository,
 	ICountriesRepository _countriesRepository,
+	IUnitOfWork _unitOfWork,
 	TimeProvider _timeProvider
 ) : IUsersService
 {
@@ -23,7 +25,13 @@ public class UsersService(
 		List<Guid> countryIds = [.. userCreateRequests.Select(temp => temp.Country?.Id).OfType<Guid>().Distinct()];
 		await EnsureCountriesExist(countryIds);
 
-		List<User> users = await _usersRepository.CreateUsers([.. userCreateRequests.Select(temp => temp.ToEntity())]);
+		// AddRange + SaveChanges 한 번 (트랜잭션 하나라서 하나라도 실패하면 전체 롤백)
+		List<User> users = [.. userCreateRequests.Select(temp => temp.ToEntity())];
+		_usersRepository.AddUsers(users);
+		await _unitOfWork.SaveChanges();
+
+		// 응답에 Country 를 담기 위해 로드
+		await _usersRepository.LoadCountries(users);
 
 		DateTime now = Now();
 		return [.. users.Select(user => user.ToResponse(now))];
@@ -48,7 +56,16 @@ public class UsersService(
 		if (userUpdateRequest.Country?.Id is Guid countryId)
 			await EnsureCountriesExist([countryId]);
 
-		return await _usersRepository.UpdateUsers(filter, userUpdateRequest.ToUpdate());
+		// 대상을 읽어 Entity 메서드로 변경 → SaveChanges 한 번 (트랜잭션 하나라서 하나라도 실패하면 전체 롤백)
+		List<User> users = await _usersRepository.GetUsersByFilter(filter);
+
+		foreach (User user in users)
+			userUpdateRequest.ApplyTo(user);
+
+		// email 을 여러 행에 같은 값으로 바꾸거나 이미 있는 값이면 유니크 인덱스 위반 (ConflictException → 409)
+		await _unitOfWork.SaveChanges();
+
+		return users.Count;
 	}
 
 	[LogExecutionTime(nameof(filter))]
@@ -56,7 +73,13 @@ public class UsersService(
 	{
 		ValidationHelper.FilterValidation(filter);
 
-		return await _usersRepository.DeleteUsers(filter);
+		// 대상을 읽어 삭제 표시 → SaveChanges 한 번 (삭제 규칙이 생기면 Remove 전에 Entity 메서드로 검사)
+		List<User> users = await _usersRepository.GetUsersByFilter(filter);
+
+		_usersRepository.RemoveUsers(users);
+		await _unitOfWork.SaveChanges();
+
+		return users.Count;
 	}
 
 	/// <summary>

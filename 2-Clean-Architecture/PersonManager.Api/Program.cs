@@ -1,9 +1,10 @@
 using System.Text.Json.Serialization;
-using PersonManager.Core;
+using PersonManager.Api.Common.ExceptionHandlers;
+using PersonManager.Api.Endpoints.Modules.Identity.Countries;
+using PersonManager.Api.Endpoints.Modules.Identity.Users;
+using PersonManager.Application;
 using PersonManager.Infrastructure;
-using PersonManager.Presentation.Common.ExceptionHandlers;
-using PersonManager.Presentation.Endpoints.Modules.Identity.Countries;
-using PersonManager.Presentation.Endpoints.Modules.Identity.Users;
+using PersonManager.Infrastructure.Common.Logging;
 using Serilog;
 
 // 1단계: 호스트 구성 전에 쓰는 임시 로거 (호스트 구성 중 예외 기록용)
@@ -32,11 +33,6 @@ try
 	);
 	#endregion
 
-	#region Validation
-	// Endpoint 매개변수의 DataAnnotations 를 핸들러 실행 전에 검사하고, 실패하면 400 ValidationProblem 반환
-	builder.Services.AddValidation();
-	#endregion
-
 	#region Exception Handling
 	// 오류 응답을 ProblemDetails(RFC 9457) 형식으로 통일
 	builder.Services.AddProblemDetails();
@@ -53,7 +49,8 @@ try
 	#region Register with IoC Container
 	builder
 		.Services.AddInfrastructure(builder.Configuration) // DbContext + Repository + Gridify 매퍼 (Infrastructure 는 여기서만 참조)
-		.AddCore(); // 서비스 (로깅 인터셉터 프록시)
+		.AddApplication() // 서비스
+		.AddExecutionTimeLogging(); // [LogExecutionTime] 서비스를 로깅 프록시로 감쌈 (서비스 등록 뒤 마지막에 호출)
 	#endregion
 
 	#region Serilog

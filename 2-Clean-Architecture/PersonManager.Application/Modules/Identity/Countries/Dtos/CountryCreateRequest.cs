@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PersonManager.Core.Modules.Identity.Countries.Dtos;
+namespace PersonManager.Application.Modules.Identity.Countries.Dtos;
 
 public record CountryCreateRequest
 {

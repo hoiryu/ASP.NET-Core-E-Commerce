@@ -1,26 +1,25 @@
 using Microsoft.Extensions.DependencyInjection;
-using PersonManager.Core.Common.Logging;
-using PersonManager.Core.Modules.Identity.Countries;
-using PersonManager.Core.Modules.Identity.Users;
+using PersonManager.Application.Modules.Identity.Countries;
+using PersonManager.Application.Modules.Identity.Users;
 
-namespace PersonManager.Core;
+namespace PersonManager.Application;
 
 public static class DependencyInjection
 {
 	/// <summary>
-	/// 서비스를 등록. 로깅 인터셉터([LogExecutionTime] 등)를 거치는 프록시로 감싼다
-	/// 모듈을 추가하면 서비스를 여기에 함께 등록한다
+	/// 서비스를 등록. 모듈을 추가하면 서비스를 여기에 함께 등록한다
+	/// [LogExecutionTime] 실행 시간 로깅은 Infrastructure 의 AddExecutionTimeLogging 이 프록시로 감싸 처리
 	/// </summary>
-	public static IServiceCollection AddCore(this IServiceCollection services)
+	public static IServiceCollection AddApplication(this IServiceCollection services)
 	{
 		// 현재 시각 (테스트에서는 FakeTimeProvider 로 교체)
 		services.AddSingleton(TimeProvider.System);
 
 		// Countries
-		services.AddLoggedScoped<ICountriesService, CountriesService>();
+		services.AddScoped<ICountriesService, CountriesService>();
 
 		// Users
-		services.AddLoggedScoped<IUsersService, UsersService>();
+		services.AddScoped<IUsersService, UsersService>();
 
 		return services;
 	}

@@ -6,7 +6,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="../PersonManager.Core/PersonManager.Core.csproj" />
+		<ProjectReference Include="../PersonManager.Application/PersonManager.Application.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -14,6 +14,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Castle.Core" Version="5.2.1" />
+		<PackageReference Include="Castle.Core.AsyncInterceptor" Version="2.1.0" />
 		<PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
 		<PackageReference Include="EntityFrameworkCore.Exceptions.SqlServer" Version="10.0.2" />
 		<PackageReference Include="Gridify.EntityFramework" Version="2.20.0" />

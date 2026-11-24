@@ -10,10 +10,10 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 	{
 		builder.HasKey(u => u.Id);
 
-		builder.Property(u => u.Name).HasMaxLength(40);
-		builder.Property(u => u.Email).HasMaxLength(40);
+		builder.Property(u => u.Name).HasMaxLength(User.NameMaxLength);
+		builder.Property(u => u.Email).HasMaxLength(User.EmailMaxLength);
 		builder.Property(u => u.Gender).HasConversion<string>().HasMaxLength(10); // enum 을 이름 문자열(Male 등)로 저장
-		builder.Property(u => u.Address).HasMaxLength(200);
+		builder.Property(u => u.Address).HasMaxLength(User.AddressMaxLength);
 
 		builder.HasIndex(u => u.Email).IsUnique();
 

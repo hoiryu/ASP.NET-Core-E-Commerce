@@ -30,6 +30,7 @@ namespace PersonManager.Infrastructure.Data.Migrations
                         .HasColumnName("id");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("name");
@@ -39,8 +40,7 @@ namespace PersonManager.Infrastructure.Data.Migrations
 
                     b.HasIndex("Name")
                         .IsUnique()
-                        .HasDatabaseName("ix_countries_name")
-                        .HasFilter("[name] IS NOT NULL");
+                        .HasDatabaseName("ix_countries_name");
 
                     b.ToTable("countries", (string)null);
 
@@ -218,6 +218,7 @@ namespace PersonManager.Infrastructure.Data.Migrations
                         .HasColumnName("date_of_birth");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)")
                         .HasColumnName("email");
@@ -228,6 +229,7 @@ namespace PersonManager.Infrastructure.Data.Migrations
                         .HasColumnName("gender");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)")
                         .HasColumnName("name");
@@ -244,8 +246,7 @@ namespace PersonManager.Infrastructure.Data.Migrations
 
                     b.HasIndex("Email")
                         .IsUnique()
-                        .HasDatabaseName("ix_users_email")
-                        .HasFilter("[email] IS NOT NULL");
+                        .HasDatabaseName("ix_users_email");
 
                     b.ToTable("users", (string)null);
 

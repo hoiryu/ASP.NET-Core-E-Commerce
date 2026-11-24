@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using PersonManager.Domain.Modules.Identity.Countries;
 using PersonManager.Domain.Modules.Identity.Users;
+using PersonManager.Infrastructure.Data.Seeds;
 
 namespace PersonManager.Infrastructure.Data;
 
@@ -27,8 +28,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 		// Gender 등 enum 을 문자열("Male")로 읽음
 		JsonSerializerOptions jsonOptions = new() { Converters = { new JsonStringEnumConverter() } };
 
-		List<Country> countries = JsonSerializer.Deserialize<List<Country>>(countriesJsonData, jsonOptions) ?? [];
-		List<User> users = JsonSerializer.Deserialize<List<User>>(usersJsonData, jsonOptions) ?? [];
+		List<CountrySeedRow> countries =
+			JsonSerializer.Deserialize<List<CountrySeedRow>>(countriesJsonData, jsonOptions) ?? [];
+		List<UserSeedRow> users = JsonSerializer.Deserialize<List<UserSeedRow>>(usersJsonData, jsonOptions) ?? [];
 
 		// Seed to countries
 		modelBuilder.Entity<Country>().HasData(countries);

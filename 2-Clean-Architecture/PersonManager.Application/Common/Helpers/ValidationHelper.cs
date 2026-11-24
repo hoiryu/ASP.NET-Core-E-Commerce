@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
-using PersonManager.Core.Common.Exceptions;
+using PersonManager.Application.Common.Exceptions;
 
-namespace PersonManager.Core.Common.Helpers;
+namespace PersonManager.Application.Common.Helpers;
 
 public static class ValidationHelper
 {

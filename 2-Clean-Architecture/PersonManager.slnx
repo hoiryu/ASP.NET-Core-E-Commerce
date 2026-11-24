@@ -1,6 +1,6 @@
 <Solution>
 	<Project Path="PersonManager.Domain/PersonManager.Domain.csproj" />
-	<Project Path="PersonManager.Core/PersonManager.Core.csproj" />
+	<Project Path="PersonManager.Application/PersonManager.Application.csproj" />
 	<Project Path="PersonManager.Infrastructure/PersonManager.Infrastructure.csproj" />
-	<Project Path="PersonManager.Presentation/PersonManager.Presentation.csproj" />
+	<Project Path="PersonManager.Api/PersonManager.Api.csproj" />
 </Solution>

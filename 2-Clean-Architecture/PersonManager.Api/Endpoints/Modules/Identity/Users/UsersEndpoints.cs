@@ -1,11 +1,11 @@
-using PersonManager.Core.Common.Queries;
-using PersonManager.Core.Modules.Identity.Users;
-using PersonManager.Core.Modules.Identity.Users.Dtos;
-using PersonManager.Presentation.Endpoints.Common.Dtos;
-using PersonManager.Presentation.Endpoints.Common.EndpointFilters;
-using PersonManager.Presentation.Endpoints.Common.Parameters;
+using PersonManager.Api.Endpoints.Common.Dtos;
+using PersonManager.Api.Endpoints.Common.EndpointFilters;
+using PersonManager.Api.Endpoints.Common.Parameters;
+using PersonManager.Application.Common.Queries;
+using PersonManager.Application.Modules.Identity.Users;
+using PersonManager.Application.Modules.Identity.Users.Dtos;
 
-namespace PersonManager.Presentation.Endpoints.Modules.Identity.Users;
+namespace PersonManager.Api.Endpoints.Modules.Identity.Users;
 
 public static class UsersEndpoints
 {

@@ -1,7 +1,7 @@
-using PersonManager.Core.Modules.Identity.Countries.Dtos;
+using PersonManager.Application.Modules.Identity.Countries.Dtos;
 using PersonManager.Domain.Modules.Identity.Users;
 
-namespace PersonManager.Core.Modules.Identity.Users.Dtos;
+namespace PersonManager.Application.Modules.Identity.Users.Dtos;
 
 public record UserResponse
 {

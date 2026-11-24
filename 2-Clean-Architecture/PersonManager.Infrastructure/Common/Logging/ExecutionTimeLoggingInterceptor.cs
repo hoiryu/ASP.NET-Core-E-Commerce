@@ -4,9 +4,10 @@ using System.Diagnostics;
 using System.Reflection;
 using Castle.DynamicProxy;
 using Microsoft.Extensions.Logging;
-using PersonManager.Core.Common.Queries;
+using PersonManager.Application.Common.Logging;
+using PersonManager.Application.Common.Queries;
 
-namespace PersonManager.Core.Common.Logging;
+namespace PersonManager.Infrastructure.Common.Logging;
 
 /// <summary>
 /// [LogExecutionTime] 이 붙은 메서드의 실행 시간을 ILogger 로 기록한다

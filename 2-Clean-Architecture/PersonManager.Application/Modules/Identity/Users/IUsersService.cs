@@ -1,7 +1,7 @@
-using PersonManager.Core.Common.Queries;
-using PersonManager.Core.Modules.Identity.Users.Dtos;
+using PersonManager.Application.Common.Queries;
+using PersonManager.Application.Modules.Identity.Users.Dtos;
 
-namespace PersonManager.Core.Modules.Identity.Users;
+namespace PersonManager.Application.Modules.Identity.Users;
 
 /// <summary>
 /// User 유스케이스 (생성·조회·일괄 수정·일괄 삭제)

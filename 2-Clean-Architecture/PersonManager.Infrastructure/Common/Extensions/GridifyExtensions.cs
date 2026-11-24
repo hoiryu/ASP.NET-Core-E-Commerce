@@ -1,13 +1,13 @@
 using Gridify;
-using PersonManager.Core.Common.Exceptions;
-using PersonManager.Core.Common.Queries;
+using PersonManager.Application.Common.Exceptions;
+using PersonManager.Application.Common.Queries;
 
 namespace PersonManager.Infrastructure.Common.Extensions;
 
 internal static class GridifyExtensions
 {
 	/// <summary>
-	/// Core 의 목록 조회 조건을 Gridify 쿼리로 변환
+	/// Application 의 목록 조회 조건을 Gridify 쿼리로 변환
 	/// orderBy 가 비면 기본 정렬을 넣어 페이징 순서를 고정 (ORDER BY 없는 OFFSET/FETCH 는 순서 보장 안 됨)
 	/// </summary>
 	public static GridifyQuery ToGridifyQuery(this ListQuery query, string defaultOrderBy = "id") =>
@@ -31,7 +31,7 @@ internal static class GridifyExtensions
 	}
 
 	/// <summary>
-	/// filter 를 검증한 뒤 적용 (빈 filter 거부는 Core 의 ValidationHelper.FilterValidation 이 담당)
+	/// filter 를 검증한 뒤 적용 (빈 filter 거부는 Application 의 ValidationHelper.FilterValidation 이 담당)
 	/// </summary>
 	public static IQueryable<T> ApplyBulkFiltering<T>(
 		this IQueryable<T> source,

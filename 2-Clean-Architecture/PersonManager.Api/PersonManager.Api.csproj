@@ -6,7 +6,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="../PersonManager.Core/PersonManager.Core.csproj" />
+		<ProjectReference Include="../PersonManager.Application/PersonManager.Application.csproj" />
 		<ProjectReference Include="../PersonManager.Infrastructure/PersonManager.Infrastructure.csproj" />
 	</ItemGroup>
 

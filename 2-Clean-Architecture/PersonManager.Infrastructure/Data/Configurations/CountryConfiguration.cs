@@ -10,7 +10,7 @@ public class CountryConfiguration : IEntityTypeConfiguration<Country>
 	{
 		builder.HasKey(c => c.Id);
 
-		builder.Property(c => c.Name).HasMaxLength(100);
+		builder.Property(c => c.Name).HasMaxLength(Country.NameMaxLength);
 
 		builder.HasIndex(c => c.Name).IsUnique();
 	}

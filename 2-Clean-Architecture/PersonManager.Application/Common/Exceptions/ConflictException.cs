@@ -1,4 +1,4 @@
-namespace PersonManager.Core.Common.Exceptions;
+namespace PersonManager.Application.Common.Exceptions;
 
 /// <summary>
 /// 요청이 기존 데이터와 충돌함 (유니크 값 중복, 참조 중인 데이터 등) → 409

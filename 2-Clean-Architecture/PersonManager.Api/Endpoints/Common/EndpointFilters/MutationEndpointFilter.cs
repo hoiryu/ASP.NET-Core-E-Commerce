@@ -1,8 +1,8 @@
 using System.Collections;
-using PersonManager.Presentation.Endpoints.Common.Dtos;
+using PersonManager.Api.Endpoints.Common.Dtos;
 using Serilog;
 
-namespace PersonManager.Presentation.Endpoints.Common.EndpointFilters;
+namespace PersonManager.Api.Endpoints.Common.EndpointFilters;
 
 /// <summary>
 /// 생성·수정·삭제(CUD) 엔드포인트 공통 필터

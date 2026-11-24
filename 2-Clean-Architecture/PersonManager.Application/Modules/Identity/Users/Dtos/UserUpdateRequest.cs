@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using PersonManager.Core.Modules.Identity.Countries.Dtos;
+using PersonManager.Application.Modules.Identity.Countries.Dtos;
 using PersonManager.Domain.Modules.Identity.Users;
 
-namespace PersonManager.Core.Modules.Identity.Users.Dtos;
+namespace PersonManager.Application.Modules.Identity.Users.Dtos;
 
 public class UserUpdateRequest
 {
@@ -16,7 +16,7 @@ public class UserUpdateRequest
 
 	[EnumDataType(typeof(Gender), ErrorMessage = "[Users] Gender value is invalid")]
 	public Gender? Gender { get; set; }
-	public CountryResponse? Country { get; set; }
+	public CountryReference? Country { get; set; }
 	public string? Address { get; set; }
 	public bool? ReceiveNewsLetters { get; set; }
 }

@@ -1,11 +1,11 @@
-using PersonManager.Core.Common.Queries;
-using PersonManager.Core.Modules.Identity.Countries;
-using PersonManager.Core.Modules.Identity.Countries.Dtos;
-using PersonManager.Presentation.Endpoints.Common.Dtos;
-using PersonManager.Presentation.Endpoints.Common.EndpointFilters;
-using PersonManager.Presentation.Endpoints.Common.Parameters;
+using PersonManager.Api.Endpoints.Common.Dtos;
+using PersonManager.Api.Endpoints.Common.EndpointFilters;
+using PersonManager.Api.Endpoints.Common.Parameters;
+using PersonManager.Application.Common.Queries;
+using PersonManager.Application.Modules.Identity.Countries;
+using PersonManager.Application.Modules.Identity.Countries.Dtos;
 
-namespace PersonManager.Presentation.Endpoints.Modules.Identity.Countries;
+namespace PersonManager.Api.Endpoints.Modules.Identity.Countries;
 
 public static class CountriesEndpoints
 {

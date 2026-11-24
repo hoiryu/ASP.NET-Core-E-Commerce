@@ -1,4 +1,4 @@
-namespace PersonManager.Core.Common.Queries;
+namespace PersonManager.Application.Common.Queries;
 
 /// <summary>
 /// 목록 조회 조건 (filter·orderBy 는 Gridify 문법 문자열, page 는 1부터)
