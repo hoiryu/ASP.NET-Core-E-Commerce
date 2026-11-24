@@ -117,7 +117,7 @@ POST /api/users       body: UserCreateRequest[]
 POST /api/countries   body: CountryCreateRequest[]
 ```
 
-- 빈 배열이면 Core 의 `ValidationHelper.ModelValidation` 에서 `InvalidRequestException` 으로 거부
+- 빈 배열이면 Application 의 `ValidationHelper.ModelValidation` 에서 `InvalidRequestException` 으로 거부
 - 저장 전에 전체를 검증하고 `AddRange` + `SaveChanges` 한 번으로 INSERT 한다. 트랜잭션 하나라서 하나라도 실패하면 전체 롤백
 - users: `country.id` 는 쿼리 한 번으로 존재 여부를 확인
 - countries: 요청 안의 이름 중복(대소문자 무시)과 DB 에 이미 있는 이름은 유니크 인덱스가 막아 전체 롤백하고 409 를 반환 (Infrastructure 가 `ConflictException` 으로 변환)
@@ -139,7 +139,7 @@ DELETE /api/countries?filter=<조건>   (참조하는 User 의 country 는 null 
 
 - `filter` 가 비면 서비스에서 `InvalidRequestException` 으로 거부 (전체 행 수정·삭제 방지)
 - `email` 을 바꿀 때 대상이 여러 행이거나 이미 있는 값이면 유니크 인덱스 위반으로 UPDATE 전체가 실패하고 409 를 반환한다
-- `ExecuteUpdateAsync`/`ExecuteDeleteAsync` 로 SQL 한 번에 실행하며 `SaveChanges` 를 거치지 않는다
+- 대상 Entity 를 조회한 뒤 Entity 메서드로 변경(삭제는 `RemoveRange`)하고 `SaveChanges` 한 번으로 저장한다. 트랜잭션 하나라서 하나라도 실패하면 전체 롤백
 
 ```
 # 한 건 수정
