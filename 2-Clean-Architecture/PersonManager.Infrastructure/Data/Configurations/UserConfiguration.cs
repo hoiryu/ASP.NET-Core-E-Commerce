@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PersonManager.Domain.Modules.Identity.Users;
+using PersonManager.Domain.Entities;
 
 namespace PersonManager.Infrastructure.Data.Configurations;
 
@@ -8,6 +8,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 {
 	public void Configure(EntityTypeBuilder<User> builder)
 	{
+		// IdentityDbContext.Users(계정) 와 이름이 겹쳐 DbSet 속성이 없으므로 테이블 이름을 지정 (계정은 asp_net_users, ApplicationUserConfiguration)
+		builder.ToTable("users");
+
 		builder.HasKey(u => u.Id);
 
 		builder.Property(u => u.Name).HasMaxLength(User.NameMaxLength);

@@ -1,7 +1,7 @@
-using Gridify;
-using PersonManager.Domain.Modules.Identity.Users;
+using global::Gridify;
+using PersonManager.Domain.Entities;
 
-namespace PersonManager.Infrastructure.Modules.Identity.Users;
+namespace PersonManager.Infrastructure.Gridify;
 
 /// <summary>
 /// 필터·정렬에 허용할 필드 목록 (등록되지 않은 필드는 검증에서 거부)

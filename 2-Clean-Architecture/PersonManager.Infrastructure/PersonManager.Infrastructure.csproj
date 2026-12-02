@@ -10,17 +10,20 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<!-- Identity(SignInManager·Bearer 토큰 인증) -->
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<None Update="Data\Seeds\*.json" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Castle.Core" Version="5.2.1" />
-		<PackageReference Include="Castle.Core.AsyncInterceptor" Version="2.1.0" />
 		<PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
 		<PackageReference Include="EntityFrameworkCore.Exceptions.SqlServer" Version="10.0.2" />
 		<PackageReference Include="Gridify.EntityFramework" Version="2.20.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.12" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
 		<!-- SqlClient 가 끌어오는 취약 버전(9.0.11) 대신 패치 버전 고정 -->
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
 	</ItemGroup>

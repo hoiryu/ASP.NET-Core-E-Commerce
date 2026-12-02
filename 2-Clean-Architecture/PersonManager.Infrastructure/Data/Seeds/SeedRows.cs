@@ -1,4 +1,4 @@
-using PersonManager.Domain.Modules.Identity.Users;
+using PersonManager.Domain.Enums;
 
 namespace PersonManager.Infrastructure.Data.Seeds;
 
@@ -7,6 +7,7 @@ namespace PersonManager.Infrastructure.Data.Seeds;
 
 internal sealed record CountrySeedRow(Guid Id, string Name);
 
+// users.json 의 Domain 값 (PhoneNumber·PasswordHash 는 무시)
 internal sealed record UserSeedRow(
 	Guid Id,
 	string Name,
@@ -17,3 +18,30 @@ internal sealed record UserSeedRow(
 	string? Address,
 	bool ReceiveNewsLetters
 );
+
+// users.json 의 계정 값 (계정명 = email). 나머지 Identity 값은 ToSeed 에서 계산
+internal sealed record ApplicationUserSeedRow(Guid Id, string Email, string? PhoneNumber, string PasswordHash)
+{
+	/// <summary>
+	/// HasData 용 값. 정규화 값은 Identity 기본 정규화(UpperInvariantLookupNormalizer)와 같게,
+	/// stamp 는 마이그레이션마다 바뀌지 않도록 Id 에서 만든 고정값을 쓴다
+	/// </summary>
+	public object ToSeed() =>
+		new
+		{
+			Id,
+			UserName = Email,
+			NormalizedUserName = Email.ToUpperInvariant(),
+			Email,
+			NormalizedEmail = Email.ToUpperInvariant(),
+			EmailConfirmed = true,
+			PasswordHash,
+			SecurityStamp = Id.ToString("N").ToUpperInvariant(),
+			ConcurrencyStamp = Id.ToString(),
+			PhoneNumber,
+			PhoneNumberConfirmed = false,
+			TwoFactorEnabled = false,
+			LockoutEnabled = true,
+			AccessFailedCount = 0,
+		};
+}

@@ -1,7 +1,8 @@
 using EntityFramework.Exceptions.Common;
 using PersonManager.Application.Common.Exceptions;
+using ValidationException = PersonManager.Application.Common.Exceptions.ValidationException;
 
-namespace PersonManager.Infrastructure.Common.Extensions;
+namespace PersonManager.Infrastructure.Data;
 
 internal static class DbExceptionExtensions
 {
@@ -25,15 +26,15 @@ internal static class DbExceptionExtensions
 		}
 		catch (CannotInsertNullException ex)
 		{
-			throw new InvalidRequestException("A required value is missing.", ex);
+			throw new ValidationException("request", ["A required value is missing."], ex);
 		}
 		catch (MaxLengthExceededException ex)
 		{
-			throw new InvalidRequestException("A value exceeds the maximum length.", ex);
+			throw new ValidationException("request", ["A value exceeds the maximum length."], ex);
 		}
 		catch (NumericOverflowException ex)
 		{
-			throw new InvalidRequestException("A numeric value is out of range.", ex);
+			throw new ValidationException("request", ["A numeric value is out of range."], ex);
 		}
 	}
 }

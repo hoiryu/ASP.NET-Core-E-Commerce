@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PersonManager.Domain.Modules.Identity.Countries;
+using PersonManager.Domain.Entities;
 
 namespace PersonManager.Infrastructure.Data.Configurations;
 

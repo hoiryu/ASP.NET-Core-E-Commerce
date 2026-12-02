@@ -1,35 +1,31 @@
 using EntityFramework.Exceptions.SqlServer;
 using Gridify;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using PersonManager.Application.Common.Interfaces;
-using PersonManager.Application.Modules.Identity.Countries;
-using PersonManager.Application.Modules.Identity.Users;
-using PersonManager.Domain.Modules.Identity.Countries;
-using PersonManager.Domain.Modules.Identity.Users;
+using PersonManager.Domain.Entities;
 using PersonManager.Infrastructure.Data;
-using PersonManager.Infrastructure.Modules.Identity.Countries;
-using PersonManager.Infrastructure.Modules.Identity.Users;
+using PersonManager.Infrastructure.Gridify;
+using PersonManager.Infrastructure.Identity;
 
-namespace PersonManager.Infrastructure;
+namespace Microsoft.Extensions.DependencyInjection;
 
 public static class DependencyInjection
 {
 	/// <summary>
-	/// DbContext, Unit of Work, Repository, Repository 가 쓰는 Gridify 매퍼를 등록 (Application 의 Repository 인터페이스 구현)
-	/// 모듈을 추가하면 Repository 와 매퍼를 여기에 함께 등록한다
+	/// DbContext(IApplicationDbContext), 현재 시각(TimeProvider), 목록 조회(Gridify), Identity(MapIdentityApi 용)·Bearer 인증·인가 등록
 	/// </summary>
-	public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+	public static void AddInfrastructureServices(this IHostApplicationBuilder builder)
 	{
-		// DbContext
-		services.AddDbContext<AppDbContext>(options =>
+		builder.Services.AddDbContext<ApplicationDbContext>(options =>
 			options
-				.UseSqlServer(configuration.GetConnectionString("DefaultConnection"))
+				.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 				.UseSnakeCaseNamingConvention()
-				// DB 오류를 타입 예외로 변환 (유니크 위반 → UniqueConstraintException 등). Repository 가 다시 Application 예외로 변환 (DbExceptionExtensions)
+				// DB 오류를 타입 예외로 변환 (유니크 위반 → UniqueConstraintException 등). SaveChangesAsync 가 다시 Application 예외로 변환 (DbExceptionExtensions)
 				.UseExceptionProcessor()
 				// 실패 예외는 위로 전파되어 ExceptionHandler 가 처리·기록하므로 EF 자체 에러 로그는 Debug 로 낮춤
 				.ConfigureWarnings(w =>
@@ -40,20 +36,41 @@ public static class DependencyInjection
 				)
 		);
 
-		// Gridify: EF Core 에서 필터 값을 SQL 파라미터로 전달
+		// 핸들러가 쓰는 DbContext (요청마다 같은 인스턴스 → Identity 저장과 트랜잭션을 공유)
+		builder.Services.AddScoped<IApplicationDbContext>(provider =>
+			provider.GetRequiredService<ApplicationDbContext>()
+		);
+
+		// 현재 시각 (테스트에서는 FakeTimeProvider 로 교체)
+		builder.Services.AddSingleton(TimeProvider.System);
+
+		// 목록 조회 filter·정렬·페이징 (Gridify). EF Core 에서 필터 값을 SQL 파라미터로 전달. 매퍼는 상태가 없어 하나만 공유
 		GridifyGlobalConfiguration.EnableEntityFrameworkCompatibilityLayer();
+		builder.Services.AddSingleton<IGridifyMapper<User>, UserGridifyMapper>();
+		builder.Services.AddSingleton<IGridifyMapper<Country>, CountryGridifyMapper>();
+		builder.Services.AddSingleton<IListQueryService, GridifyListQueryService>();
 
-		// 트랜잭션 경계 (Repository 들과 같은 Scope 의 AppDbContext 공유)
-		services.AddScoped<IUnitOfWork, UnitOfWork>();
+		// 인증: MapIdentityApi 의 login 이 Bearer 토큰 발급
+		builder
+			.Services.AddAuthentication(IdentityConstants.BearerScheme)
+			.AddBearerToken(IdentityConstants.BearerScheme);
+		builder.Services.AddAuthorizationBuilder();
 
-		// Countries
-		services.AddScoped<ICountriesRepository, CountriesRepository>();
-		services.AddSingleton<IGridifyMapper<Country>, CountryGridifyMapper>(); // 상태가 없어 하나만 공유
+		builder
+			.Services.AddIdentityCore<ApplicationUser>(options =>
+			{
+				// 영문 소문자 + 숫자 8자 이상 (seed 비밀번호 1q2w3e4r 수준)
+				options.Password.RequiredLength = 8;
+				options.Password.RequireUppercase = false;
+				options.Password.RequireNonAlphanumeric = false;
+				options.Lockout.MaxFailedAccessAttempts = 5;
+				// 계정명 = email 이라 email 도 유일
+				options.User.RequireUniqueEmail = true;
+			})
+			.AddRoles<IdentityRole<Guid>>()
+			.AddEntityFrameworkStores<ApplicationDbContext>()
+			.AddApiEndpoints(); // MapIdentityApi 가 쓰는 SignInManager·토큰 제공자·이메일 발송기(NoOp)
 
-		// Users
-		services.AddScoped<IUsersRepository, UsersRepository>();
-		services.AddSingleton<IGridifyMapper<User>, UserGridifyMapper>();
-
-		return services;
+		builder.Services.AddTransient<IIdentityService, IdentityService>();
 	}
 }

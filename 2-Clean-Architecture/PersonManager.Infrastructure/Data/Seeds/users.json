@@ -7,7 +7,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000002",
 		"Address": "서울특별시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0001",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000002",
@@ -17,7 +19,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000001",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0002",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000003",
@@ -27,7 +31,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000001",
 		"Address": "부산광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0003",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000004",
@@ -37,7 +43,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "경기도 수원시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0004",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000005",
@@ -47,7 +55,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000002",
 		"Address": "강원도 춘천시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0005",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000006",
@@ -57,7 +67,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000004",
 		"Address": "인천광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0006",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000007",
@@ -67,7 +79,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "충청북도 청주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0007",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000008",
@@ -77,7 +91,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "대구광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0008",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000009",
@@ -87,7 +103,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "전라북도 전주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0009",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000010",
@@ -97,7 +115,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000004",
 		"Address": "경상남도 창원시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0010",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000011",
@@ -107,7 +127,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0011",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000012",
@@ -117,7 +139,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "제주특별자치도 제주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0012",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000013",
@@ -127,7 +151,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000005",
 		"Address": "제주특별자치도 서귀포시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0013",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000014",
@@ -137,7 +163,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "울산광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0014",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000015",
@@ -147,7 +175,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000023",
 		"Address": "충청남도 천안시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0015",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000016",
@@ -157,7 +187,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000006",
 		"Address": "제주특별자치도 제주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0016",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000017",
@@ -167,7 +199,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000013",
 		"Address": "인천광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0017",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000018",
@@ -177,7 +211,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "인천광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0018",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000019",
@@ -187,7 +223,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000020",
 		"Address": "경기도 용인시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0019",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000020",
@@ -197,7 +235,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000010",
 		"Address": "대구광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0020",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000021",
@@ -207,7 +247,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000012",
 		"Address": "대전광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0021",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000022",
@@ -217,7 +259,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000020",
 		"Address": "경상북도 포항시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0022",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000023",
@@ -227,7 +271,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000030",
 		"Address": "경상북도 포항시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0023",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000024",
@@ -237,7 +283,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000002",
 		"Address": "경기도 고양시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0024",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000025",
@@ -247,7 +295,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000016",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0025",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000026",
@@ -257,7 +307,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000024",
 		"Address": "충청남도 천안시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0026",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000027",
@@ -267,7 +319,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000005",
 		"Address": "충청북도 청주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0027",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000028",
@@ -277,7 +331,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000022",
 		"Address": "경기도 파주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0028",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000029",
@@ -287,7 +343,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "서울특별시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0029",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000030",
@@ -297,7 +355,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000011",
 		"Address": "인천광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0030",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000031",
@@ -307,7 +367,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000025",
 		"Address": "대전광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0031",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000032",
@@ -317,7 +379,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000007",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0032",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000033",
@@ -327,7 +391,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000020",
 		"Address": "경기도 고양시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0033",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000034",
@@ -337,7 +403,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "전라북도 전주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0034",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000035",
@@ -347,7 +415,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0035",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000036",
@@ -357,7 +427,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000020",
 		"Address": "경기도 파주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0036",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000037",
@@ -367,7 +439,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000013",
 		"Address": "경상남도 창원시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0037",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000038",
@@ -377,7 +451,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "경기도 고양시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0038",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000039",
@@ -387,7 +463,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000023",
 		"Address": "경상북도 포항시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0039",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000040",
@@ -397,7 +475,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "경기도 수원시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0040",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000041",
@@ -407,7 +487,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "강원도 강릉시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0041",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000042",
@@ -417,7 +499,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000014",
 		"Address": "경기도 파주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0042",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000043",
@@ -427,7 +511,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000013",
 		"Address": "제주특별자치도 서귀포시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0043",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000044",
@@ -437,7 +523,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000005",
 		"Address": "경기도 파주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0044",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000045",
@@ -447,7 +535,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000028",
 		"Address": "충청남도 천안시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0045",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000046",
@@ -457,7 +547,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000030",
 		"Address": "세종특별자치시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0046",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000047",
@@ -467,7 +559,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000006",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0047",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000048",
@@ -477,7 +571,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000023",
 		"Address": "제주특별자치도 서귀포시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0048",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000049",
@@ -487,7 +583,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000010",
 		"Address": "울산광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0049",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000050",
@@ -497,7 +595,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000002",
 		"Address": "부산광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0050",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000051",
@@ -507,7 +607,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "대전광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0051",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000052",
@@ -517,7 +619,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000029",
 		"Address": "전라북도 전주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0052",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000053",
@@ -527,7 +631,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000019",
 		"Address": "전라북도 전주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0053",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000054",
@@ -537,7 +643,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000013",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0054",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000055",
@@ -547,7 +655,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000020",
 		"Address": "전라북도 전주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0055",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000056",
@@ -557,7 +667,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000030",
 		"Address": "경기도 용인시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0056",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000057",
@@ -567,7 +679,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "제주특별자치도 제주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0057",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000058",
@@ -577,7 +691,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000010",
 		"Address": "경상남도 창원시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0058",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000059",
@@ -587,7 +703,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000005",
 		"Address": "경기도 수원시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0059",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000060",
@@ -597,7 +715,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000028",
 		"Address": "경기도 수원시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0060",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000061",
@@ -607,7 +727,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000009",
 		"Address": "부산광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0061",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000062",
@@ -617,7 +739,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "제주특별자치도 제주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0062",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000063",
@@ -627,7 +751,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "부산광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0063",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000064",
@@ -637,7 +763,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000010",
 		"Address": "경기도 용인시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0064",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000065",
@@ -647,7 +775,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000004",
 		"Address": "경기도 용인시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0065",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000066",
@@ -657,7 +787,9 @@
 		"Gender": "Other",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "대전광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0066",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000067",
@@ -667,7 +799,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000011",
 		"Address": "경기도 파주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0067",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000068",
@@ -677,7 +811,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000002",
 		"Address": "강원도 강릉시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0068",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000069",
@@ -687,7 +823,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000022",
 		"Address": "울산광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0069",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000070",
@@ -697,7 +835,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000017",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0070",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000071",
@@ -707,7 +847,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000009",
 		"Address": "대전광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0071",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000072",
@@ -717,7 +859,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000024",
 		"Address": "경기도 고양시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0072",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000073",
@@ -727,7 +871,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000002",
 		"Address": "제주특별자치도 제주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0073",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000074",
@@ -737,7 +883,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000014",
 		"Address": "대구광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0074",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000075",
@@ -747,7 +895,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000024",
 		"Address": "경기도 성남시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0075",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000076",
@@ -757,7 +907,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000018",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0076",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000077",
@@ -767,7 +919,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000010",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0077",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000078",
@@ -777,7 +931,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000019",
 		"Address": "전라남도 목포시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0078",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000079",
@@ -787,7 +943,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000016",
 		"Address": "제주특별자치도 서귀포시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0079",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000080",
@@ -797,7 +955,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000011",
 		"Address": "대구광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0080",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000081",
@@ -807,7 +967,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000005",
 		"Address": "서울특별시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0081",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000082",
@@ -817,7 +979,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000029",
 		"Address": "경상북도 포항시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0082",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000083",
@@ -827,7 +991,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000005",
 		"Address": "경상북도 포항시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0083",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000084",
@@ -837,7 +1003,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000023",
 		"Address": "충청북도 청주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0084",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000085",
@@ -847,7 +1015,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000026",
 		"Address": "강원도 춘천시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0085",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000086",
@@ -857,7 +1027,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000024",
 		"Address": "충청북도 청주시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0086",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000087",
@@ -867,7 +1039,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000025",
 		"Address": "세종특별자치시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0087",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000088",
@@ -877,7 +1051,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000015",
 		"Address": "대구광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0088",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000089",
@@ -887,7 +1063,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000003",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0089",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000090",
@@ -897,7 +1075,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000014",
 		"Address": "경기도 고양시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0090",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000091",
@@ -907,7 +1087,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000025",
 		"Address": "전라북도 전주시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0091",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000092",
@@ -917,7 +1099,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000012",
 		"Address": "경기도 성남시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0092",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000093",
@@ -927,7 +1111,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000029",
 		"Address": "세종특별자치시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0093",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000094",
@@ -937,7 +1123,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000022",
 		"Address": "경상남도 창원시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0094",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000095",
@@ -947,7 +1135,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000030",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0095",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000096",
@@ -957,7 +1147,9 @@
 		"Gender": "Male",
 		"CountryId": "00000000-0000-0000-0000-000000000028",
 		"Address": "강원도 춘천시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0096",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000097",
@@ -967,7 +1159,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000011",
 		"Address": "경기도 안성시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0097",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000098",
@@ -977,7 +1171,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000024",
 		"Address": "충청남도 천안시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0098",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000099",
@@ -987,7 +1183,9 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000021",
 		"Address": "부산광역시",
-		"ReceiveNewsLetters": false
+		"ReceiveNewsLetters": false,
+		"PhoneNumber": "010-0000-0099",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	},
 	{
 		"Id": "00000000-0000-0000-0001-000000000100",
@@ -997,6 +1195,8 @@
 		"Gender": "Female",
 		"CountryId": "00000000-0000-0000-0000-000000000008",
 		"Address": "광주광역시",
-		"ReceiveNewsLetters": true
+		"ReceiveNewsLetters": true,
+		"PhoneNumber": "010-0000-0100",
+		"PasswordHash": "AQAAAAIAAYagAAAAEHLN25IOGQxSg30utfOL+yx+scVsWlNVECvJP5AYLCBY7hDZ8s9tXRrXtkJE5gDk1g=="
 	}
 ]
