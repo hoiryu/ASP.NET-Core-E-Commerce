@@ -1,0 +1,62 @@
+using PersonManager.Application.Common.Dtos;
+using PersonManager.Application.Common.Interfaces;
+using PersonManager.Application.Countries;
+using PersonManager.Application.Users.Queries.GetUsers;
+using PersonManager.Domain.Entities;
+using PersonManager.Domain.Enums;
+using ValidationException = PersonManager.Application.Common.Exceptions.ValidationException;
+
+namespace PersonManager.Application.Users.Commands.RegisterUser;
+
+/// <summary>
+/// 가입: User 와 로그인 계정(계정명 = email)을 함께 만든다 (User 생성은 가입으로만 한다)
+/// </summary>
+public record RegisterUserCommand : IRequest<UserDto>
+{
+	public string? Password { get; init; }
+	public string? Name { get; init; }
+	public string? Email { get; init; }
+	public string? PhoneNumber { get; init; }
+	public DateTime? DateOfBirth { get; init; }
+	public Gender? Gender { get; init; }
+	public CountryReference? Country { get; init; }
+	public string? Address { get; init; }
+	public bool ReceiveNewsLetters { get; init; }
+}
+
+public class RegisterUserCommandHandler(
+	IApplicationDbContext _context,
+	IIdentityService _identityService,
+	TimeProvider _timeProvider
+) : IRequestHandler<RegisterUserCommand, UserDto>
+{
+	public async ValueTask<UserDto> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
+	{
+		User user = User.Create(
+			request.Name,
+			request.Email,
+			request.DateOfBirth,
+			request.Gender,
+			request.Country?.Id,
+			request.Address,
+			request.ReceiveNewsLetters
+		);
+		_context.Users.Add(user); // 추가 시 Id 가 정해짐
+
+		// 계정 생성이 같은 DbContext 로 SaveChanges 하므로 User 와 계정이 트랜잭션 하나로 저장된다 (실패하면 둘 다 저장 안 됨)
+		Result result = await _identityService.CreateUserAsync(
+			user.Id,
+			user.Email,
+			request.Password!, // 필수 값은 validator 가 확인
+			request.PhoneNumber
+		);
+		if (!result.Succeeded)
+			throw new ValidationException("Account", result.Errors);
+
+		// 응답에 Country 를 담기 위해 로드 (EF Core 가 내비게이션에 자동 연결)
+		if (user.CountryId is Guid countryId)
+			await _context.Countries.Where(c => c.Id == countryId).LoadAsync(cancellationToken);
+
+		return user.ToDto(_timeProvider.LocalNow());
+	}
+}

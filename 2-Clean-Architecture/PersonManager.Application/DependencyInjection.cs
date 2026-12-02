@@ -1,26 +1,16 @@
-using Microsoft.Extensions.DependencyInjection;
-using PersonManager.Application.Modules.Identity.Countries;
-using PersonManager.Application.Modules.Identity.Users;
+using System.Reflection;
+using Microsoft.Extensions.Hosting;
 
-namespace PersonManager.Application;
+namespace Microsoft.Extensions.DependencyInjection;
 
 public static class DependencyInjection
 {
 	/// <summary>
-	/// 서비스를 등록. 모듈을 추가하면 서비스를 여기에 함께 등록한다
-	/// [LogExecutionTime] 실행 시간 로깅은 Infrastructure 의 AddExecutionTimeLogging 이 프록시로 감싸 처리
+	/// FluentValidation validator 등록
+	/// Mediator(핸들러·Behaviours)는 소스 생성기가 있는 Api 의 AddApiServices 에서 등록한다 (AddMediator 가 그 프로젝트에 생성됨)
 	/// </summary>
-	public static IServiceCollection AddApplication(this IServiceCollection services)
+	public static void AddApplicationServices(this IHostApplicationBuilder builder)
 	{
-		// 현재 시각 (테스트에서는 FakeTimeProvider 로 교체)
-		services.AddSingleton(TimeProvider.System);
-
-		// Countries
-		services.AddScoped<ICountriesService, CountriesService>();
-
-		// Users
-		services.AddScoped<IUsersService, UsersService>();
-
-		return services;
+		builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 	}
 }
