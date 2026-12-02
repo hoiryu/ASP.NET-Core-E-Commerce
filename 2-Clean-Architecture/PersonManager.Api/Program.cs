@@ -1,10 +1,4 @@
-using System.Text.Json.Serialization;
-using PersonManager.Api.Common.ExceptionHandlers;
-using PersonManager.Api.Endpoints.Modules.Identity.Countries;
-using PersonManager.Api.Endpoints.Modules.Identity.Users;
-using PersonManager.Application;
-using PersonManager.Infrastructure;
-using PersonManager.Infrastructure.Common.Logging;
+using PersonManager.Api.Common;
 using Serilog;
 
 // 1단계: 호스트 구성 전에 쓰는 임시 로거 (호스트 구성 중 예외 기록용)
@@ -27,30 +21,10 @@ try
 {
 	var builder = WebApplication.CreateBuilder(args);
 
-	#region JSON
-	builder.Services.ConfigureHttpJsonOptions(options =>
-		options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()) // Enum 을 문자열로 직렬화
-	);
-	#endregion
-
-	#region Exception Handling
-	// 오류 응답을 ProblemDetails(RFC 9457) 형식으로 통일
-	builder.Services.AddProblemDetails();
-	// InvalidRequestException → 400, ConflictException → 409 (그 외 예외는 500)
-	builder.Services.AddExceptionHandler<ApiExceptionHandler>();
-	#endregion
-
-	#region EndPoint 를 kabab-case 로 변환
-	builder.Services.AddRouting(o => o.LowercaseUrls = true);
-	#endregion
-
-	// builder.Services.AddAppOptions(builder.Configuration); // Options 패턴 바인딩 + 검증
-
 	#region Register with IoC Container
-	builder
-		.Services.AddInfrastructure(builder.Configuration) // DbContext + Repository + Gridify 매퍼 (Infrastructure 는 여기서만 참조)
-		.AddApplication() // 서비스
-		.AddExecutionTimeLogging(); // [LogExecutionTime] 서비스를 로깅 프록시로 감쌈 (서비스 등록 뒤 마지막에 호출)
+	builder.AddApplicationServices(); // FluentValidation
+	builder.AddInfrastructureServices(); // DbContext(IApplicationDbContext), TimeProvider, Gridify, Identity·Bearer 인증
+	builder.AddApiServices(); // Mediator(핸들러·Behaviours), IUser, 예외 → ProblemDetails, JSON·라우팅
 	#endregion
 
 	#region Serilog
@@ -82,9 +56,11 @@ try
 	// 요청 로그보다 안쪽에 둬야 요청 로그에 변환된 상태 코드(400)가 기록된다
 	app.UseExceptionHandler();
 	app.UseRouting(); // Routing 매칭 지점 표시
-	// 매칭된 Endpoint 실행
-	app.MapCountriesEndpoints();
-	app.MapUsersEndpoints();
+	// UseRouting 을 직접 호출하므로 인증·인가도 그 뒤에 명시 (매칭된 Endpoint 의 RequireAuthorization 을 읽음)
+	app.UseAuthentication();
+	app.UseAuthorization();
+	// IEndpointGroup 구현(Endpoints/)을 모두 등록
+	app.MapEndpoints(typeof(Program).Assembly);
 
 	// 프레임워크 시작 로그(Microsoft.Hosting.Lifetime)는 appsettings 에서 숨기고, 주소·환경만 한 줄로 직접 출력
 	app.Lifetime.ApplicationStarted.Register(() =>

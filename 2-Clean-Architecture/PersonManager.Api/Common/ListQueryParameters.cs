@@ -1,6 +1,6 @@
-using PersonManager.Application.Common.Queries;
+using PersonManager.Application.Common.Dtos;
 
-namespace PersonManager.Api.Endpoints.Common.Parameters;
+namespace PersonManager.Api.Common;
 
 /// <summary>
 /// 목록 조회 쿼리스트링 (filter, orderBy, page, pageSize) 바인딩용
