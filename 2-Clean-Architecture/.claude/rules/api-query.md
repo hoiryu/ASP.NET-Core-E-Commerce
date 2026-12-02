@@ -22,9 +22,9 @@ paths:
 
 ## 필드
 
-필드 이름은 대소문자를 구분하지 않는다. 허용 필드는 각 모듈의 매핑 클래스(`PersonManager.Infrastructure/Modules/Identity/*/*GridifyMapper.cs`)가 `GenerateMappings` 로 자동 등록한 엔티티 public 속성(users 는 `country.id`, `country.name` 포함)에서 `RemoveMap` 으로 뺀 것을 제외한 것이다.
+필드 이름은 대소문자를 구분하지 않는다. 허용 필드는 각 기능의 매핑 클래스(`PersonManager.Infrastructure/Gridify/*GridifyMapper.cs`)가 `GenerateMappings` 로 자동 등록한 엔티티 public 속성(users 는 `country.id`, `country.name` 포함)에서 `RemoveMap` 으로 뺀 것을 제외한 것이다.
 
-등록되지 않은 필드를 쓰면 `InvalidRequestException: Field 'xxx' is not mapped` (400) 가 난다.
+등록되지 않은 필드나 잘못된 문법이면 400 (`errors.query`: `Field 'xxx' is not mapped` 등) 이다.
 
 ## 연산자
 
@@ -73,7 +73,7 @@ orderBy=name desc                   내림차순
 orderBy=country.name, name desc     여러 개는 쉼표로, 앞쪽이 우선
 ```
 
-`orderBy` 를 생략하면 `id` 오름차순으로 정렬한다. ORDER BY 없는 페이징은 순서가 보장되지 않기 때문이다(`PersonManager.Infrastructure` 의 `GridifyExtensions.ToGridifyQuery`).
+`orderBy` 를 생략하면 `id` 오름차순으로 정렬한다. ORDER BY 없는 페이징은 순서가 보장되지 않기 때문이다(`PersonManager.Infrastructure` 의 `GridifyListQueryService`).
 
 ## 특수문자 이스케이프
 
@@ -110,16 +110,16 @@ GET /api/countries?filter=name^T&orderBy=name desc
 
 ## 생성
 
-생성도 엔드포인트 하나로 여러 건을 받는다. 한 건도 배열로 보내고, 응답은 생성된 항목 배열(`id` 포함)이다.
+User 는 가입(`POST /api/users/register`, 아래 "인증")으로만 만든다. 일괄 생성은 countries 만 있다.
+
+countries 는 엔드포인트 하나로 여러 건을 받는다. 한 건도 배열로 보내고, 응답은 생성된 항목 배열(`id` 포함)이다.
 
 ```
-POST /api/users       body: UserCreateRequest[]
-POST /api/countries   body: CountryCreateRequest[]
+POST /api/countries   body: [{ "name": ... }]
 ```
 
-- 빈 배열이면 Application 의 `ValidationHelper.ModelValidation` 에서 `InvalidRequestException` 으로 거부
+- 빈 배열·빈 이름은 `CreateCountriesCommandValidator` 가 400 으로 거부
 - 저장 전에 전체를 검증하고 `AddRange` + `SaveChanges` 한 번으로 INSERT 한다. 트랜잭션 하나라서 하나라도 실패하면 전체 롤백
-- users: `country.id` 는 쿼리 한 번으로 존재 여부를 확인
 - countries: 요청 안의 이름 중복(대소문자 무시)과 DB 에 이미 있는 이름은 유니크 인덱스가 막아 전체 롤백하고 409 를 반환 (Infrastructure 가 `ConflictException` 으로 변환)
 
 ```
@@ -128,16 +128,16 @@ POST /api/countries   [{"name": "Korea"}, {"name": "Japan"}]
 
 ## 수정·삭제
 
-수정·삭제는 `filter` 로 대상을 고르는 엔드포인트 하나뿐이다. 한 건만 바꾸려면 `filter=id=<guid>` 를 쓴다. `orderBy`·`page`·`pageSize` 는 무시하고, 응답은 `{ "count": <영향받은 행 수> }` 이다.
+수정·삭제는 `filter` 로 대상을 고르는 엔드포인트 하나뿐이다. 한 건만 바꾸려면 `filter=id=<guid>` 를 쓴다. `orderBy`·`page`·`pageSize` 는 무시하고, 응답은 영향받은 행 수(숫자, 예: `3`)이다.
 
 ```
-PATCH  /api/users?filter=<조건>       body: UserUpdateRequest (null 필드는 변경 안 함)
+PATCH  /api/users?filter=<조건>       body: UpdateUsersCommand (null 필드는 변경 안 함)
 DELETE /api/users?filter=<조건>
-PATCH  /api/countries?filter=<조건>   body: CountryUpdateRequest
+PATCH  /api/countries?filter=<조건>   body: UpdateCountriesCommand
 DELETE /api/countries?filter=<조건>   (참조하는 User 의 country 는 null 로 변경)
 ```
 
-- `filter` 가 비면 서비스에서 `InvalidRequestException` 으로 거부 (전체 행 수정·삭제 방지)
+- `filter` 가 비면 validator 가 400 으로 거부 (전체 행 수정·삭제 방지)
 - `email` 을 바꿀 때 대상이 여러 행이거나 이미 있는 값이면 유니크 인덱스 위반으로 UPDATE 전체가 실패하고 409 를 반환한다
 - 대상 Entity 를 조회한 뒤 Entity 메서드로 변경(삭제는 `RemoveRange`)하고 `SaveChanges` 한 번으로 저장한다. 트랜잭션 하나라서 하나라도 실패하면 전체 롤백
 
@@ -154,3 +154,29 @@ DELETE /api/users?filter=address=null
 # T 로 시작하는 국가 삭제
 DELETE /api/countries?filter=name^T
 ```
+
+## 인증
+
+가입·로그인·토큰 갱신은 익명이고, 그 외 `/api/users`, `/api/countries` 는 로그인이 필요하다 (`Authorization: Bearer <accessToken>`, 없으면 401).
+
+```
+POST /api/users/register   body: RegisterUserCommand (한 건)              → UserDto
+POST /api/users/login      {"email": "test1@mail.com", "password": "1q2w3e4r"}  → {tokenType, accessToken, expiresIn, refreshToken}
+POST /api/users/refresh    {"refreshToken": "..."}                        → 새 토큰 (만료·비밀번호/email 변경 시 401)
+GET  /api/users/manage/info                                               → {email, isEmailConfirmed}
+```
+
+- login·refresh·manage/* 는 ASP.NET Core `MapIdentityApi` 기본 엔드포인트, register 만 직접 구현 (User 와 계정을 함께 생성)
+- 가입: `email`(계정명, 중복 → 409)·`password`(8자 이상, 영문 소문자·숫자 포함)·`name` 필수, `phoneNumber` 선택. `country.id` 가 없는 값이면 400
+- 5번 연속 실패하면 계정이 잠긴다. email 변경은 `PATCH /api/users` 로만 한다 (manage/info 의 email 변경은 메일 발송기가 없어 완료되지 않음)
+- seed 계정: `test1@mail.com` ~ `test100@mail.com`, 비밀번호 `1q2w3e4r`
+
+## 오류 응답 (ProblemDetails)
+
+| 상태 | 원인 | 형식 |
+|---|---|---|
+| 400 | 입력 검증(validator)·Gridify 필드/문법·Identity 비밀번호 규칙·DB 값 오류 | `errors: { "<속성>": ["메시지"] }` |
+| 400 | Domain 규칙 위반, 잘못된 JSON | `detail` |
+| 401 | 토큰 없음·만료, 로그인 실패 | |
+| 403 | 역할·정책 없음 | |
+| 409 | 유니크 중복(email·국가 이름), 이미 있는 계정 | `detail` |
