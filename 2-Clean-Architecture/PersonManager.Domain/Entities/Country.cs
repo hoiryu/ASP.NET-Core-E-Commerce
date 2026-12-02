@@ -1,15 +1,13 @@
 using PersonManager.Domain.Common;
 
-namespace PersonManager.Domain.Modules.Identity.Countries;
+namespace PersonManager.Domain.Entities;
 
-public class Country
+public class Country : BaseEntity
 {
 	public const int NameMaxLength = 100;
 
 	// EF Core 가 DB 에서 읽을 때 사용. 코드에서는 Create 로만 만든다
 	private Country() { }
-
-	public Guid Id { get; private set; }
 
 	public string Name { get; private set; } = null!;
 

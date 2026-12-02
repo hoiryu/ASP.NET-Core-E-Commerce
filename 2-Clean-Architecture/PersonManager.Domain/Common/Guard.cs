@@ -1,4 +1,4 @@
-using PersonManager.Domain.Common.Exceptions;
+using PersonManager.Domain.Exceptions;
 
 namespace PersonManager.Domain.Common;
 

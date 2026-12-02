@@ -1,4 +1,4 @@
-namespace PersonManager.Domain.Common.Exceptions;
+namespace PersonManager.Domain.Exceptions;
 
 /// <summary>
 /// 도메인 규칙(불변식) 위반 → 400

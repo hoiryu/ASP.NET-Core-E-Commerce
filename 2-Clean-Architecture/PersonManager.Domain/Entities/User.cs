@@ -1,10 +1,10 @@
 using PersonManager.Domain.Common;
-using PersonManager.Domain.Common.Exceptions;
-using PersonManager.Domain.Modules.Identity.Countries;
+using PersonManager.Domain.Enums;
+using PersonManager.Domain.Exceptions;
 
-namespace PersonManager.Domain.Modules.Identity.Users;
+namespace PersonManager.Domain.Entities;
 
-public class User
+public class User : BaseEntity
 {
 	public const int NameMaxLength = 40;
 	public const int EmailMaxLength = 40;
@@ -12,8 +12,6 @@ public class User
 
 	// EF Core 가 DB 에서 읽을 때 사용. 코드에서는 Create 로만 만든다
 	private User() { }
-
-	public Guid Id { get; private set; }
 
 	public string Name { get; private set; } = null!;
 
