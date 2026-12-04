@@ -1,21 +1,11 @@
 namespace PersonManager.Application.Common.Dtos;
 
 /// <summary>
-/// Identity 작업 결과 (템플릿의 Result)
+/// Identity 작업 결과 (템플릿의 Result 를 C# 15 union 으로). switch 로 두 경우를 모두 처리해야 한다
 /// </summary>
-public class Result
-{
-	internal Result(bool succeeded, IEnumerable<string> errors)
-	{
-		Succeeded = succeeded;
-		Errors = [.. errors];
-	}
+public union Result(Succeeded, Failed);
 
-	public bool Succeeded { get; init; }
+public sealed record Succeeded;
 
-	public string[] Errors { get; init; }
-
-	public static Result Success() => new(true, []);
-
-	public static Result Failure(IEnumerable<string> errors) => new(false, errors);
-}
+/// <param name="Errors">실패 사유 (Identity 규칙 위반 메시지)</param>
+public sealed record Failed(string[] Errors);

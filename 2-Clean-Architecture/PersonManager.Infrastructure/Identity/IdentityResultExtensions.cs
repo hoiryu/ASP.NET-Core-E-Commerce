@@ -5,6 +5,9 @@ namespace PersonManager.Infrastructure.Identity;
 
 public static class IdentityResultExtensions
 {
-	public static Result ToApplicationResult(this IdentityResult result) =>
-		result.Succeeded ? Result.Success() : Result.Failure(result.Errors.Select(e => e.Description));
+	extension(IdentityResult result)
+	{
+		public Result ToApplicationResult() =>
+			result.Succeeded ? new Succeeded() : new Failed([.. result.Errors.Select(e => e.Description)]);
+	}
 }

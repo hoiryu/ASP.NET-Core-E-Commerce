@@ -73,8 +73,7 @@ public class IdentityService(
 	/// </summary>
 	public async Task ChangeEmailAsync(Guid userId, string email)
 	{
-		ApplicationUser account =
-			await _userManager.FindByIdAsync(userId.ToString())
+		ApplicationUser account = await _userManager.FindByIdAsync(userId.ToString())
 			?? throw new InvalidOperationException($"User {userId} has no account");
 
 		account.UserName = email;

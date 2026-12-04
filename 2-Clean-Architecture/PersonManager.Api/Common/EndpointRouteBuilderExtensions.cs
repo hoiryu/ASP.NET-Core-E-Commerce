@@ -7,35 +7,23 @@ namespace PersonManager.Api.Common;
 /// </summary>
 public static class EndpointRouteBuilderExtensions
 {
-	public static RouteHandlerBuilder MapGet(
-		this IEndpointRouteBuilder builder,
-		Delegate handler,
-		[StringSyntax("Route")] string pattern = ""
-	) => builder.MapGet(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
+	extension(IEndpointRouteBuilder builder)
+	{
+		public RouteHandlerBuilder MapGet(Delegate handler, [StringSyntax("Route")] string pattern = "") =>
+			builder.MapGet(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
 
-	public static RouteHandlerBuilder MapPost(
-		this IEndpointRouteBuilder builder,
-		Delegate handler,
-		[StringSyntax("Route")] string pattern = ""
-	) => builder.MapPost(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
+		public RouteHandlerBuilder MapPost(Delegate handler, [StringSyntax("Route")] string pattern = "") =>
+			builder.MapPost(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
 
-	public static RouteHandlerBuilder MapPut(
-		this IEndpointRouteBuilder builder,
-		Delegate handler,
-		[StringSyntax("Route")] string pattern = ""
-	) => builder.MapPut(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
+		public RouteHandlerBuilder MapPut(Delegate handler, [StringSyntax("Route")] string pattern = "") =>
+			builder.MapPut(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
 
-	public static RouteHandlerBuilder MapPatch(
-		this IEndpointRouteBuilder builder,
-		Delegate handler,
-		[StringSyntax("Route")] string pattern = ""
-	) => builder.MapPatch(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
+		public RouteHandlerBuilder MapPatch(Delegate handler, [StringSyntax("Route")] string pattern = "") =>
+			builder.MapPatch(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
 
-	public static RouteHandlerBuilder MapDelete(
-		this IEndpointRouteBuilder builder,
-		Delegate handler,
-		[StringSyntax("Route")] string pattern = ""
-	) => builder.MapDelete(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
+		public RouteHandlerBuilder MapDelete(Delegate handler, [StringSyntax("Route")] string pattern = "") =>
+			builder.MapDelete(pattern, EnsureNamed(handler)).WithName(handler.Method.Name);
+	}
 
 	private static Delegate EnsureNamed(Delegate handler) =>
 		handler.Method.Name.Contains('<')

@@ -50,8 +50,8 @@ public class RegisterUserCommandHandler(
 			request.Password!, // 필수 값은 validator 가 확인
 			request.PhoneNumber
 		);
-		if (!result.Succeeded)
-			throw new ValidationException("Account", result.Errors);
+		if (result is Failed failed)
+			throw new ValidationException("Account", failed.Errors);
 
 		// 응답에 Country 를 담기 위해 로드 (EF Core 가 내비게이션에 자동 연결)
 		if (user.CountryId is Guid countryId)

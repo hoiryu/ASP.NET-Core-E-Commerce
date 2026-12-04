@@ -4,24 +4,27 @@ namespace PersonManager.Api.Common;
 
 public static class WebApplicationExtensions
 {
-	/// <summary>
-	/// 어셈블리의 IEndpointGroup 구현을 모두 찾아 그룹으로 등록 (경로 /api/{클래스 이름 소문자}, OpenAPI 태그는 클래스 이름)
-	/// </summary>
-	public static WebApplication MapEndpoints(this WebApplication app, Assembly assembly)
+	extension(WebApplication app)
 	{
-		MethodInfo mapGroup = typeof(WebApplicationExtensions).GetMethod(
-			nameof(MapGroup),
-			BindingFlags.NonPublic | BindingFlags.Static
-		)!;
+		/// <summary>
+		/// 어셈블리의 IEndpointGroup 구현을 모두 찾아 그룹으로 등록 (경로 /api/{클래스 이름 소문자}, OpenAPI 태그는 클래스 이름)
+		/// </summary>
+		public WebApplication MapEndpoints(Assembly assembly)
+		{
+			MethodInfo mapGroup = typeof(WebApplicationExtensions).GetMethod(
+				nameof(MapGroup),
+				BindingFlags.NonPublic | BindingFlags.Static
+			)!;
 
-		IEnumerable<Type> groupTypes = assembly
-			.GetExportedTypes()
-			.Where(t => t.IsClass && !t.IsAbstract && t.IsAssignableTo(typeof(IEndpointGroup)));
+			IEnumerable<Type> groupTypes = assembly
+				.GetExportedTypes()
+				.Where(t => t.IsClass && !t.IsAbstract && t.IsAssignableTo(typeof(IEndpointGroup)));
 
-		foreach (Type type in groupTypes)
-			mapGroup.MakeGenericMethod(type).Invoke(null, [app]);
+			foreach (Type type in groupTypes)
+				mapGroup.MakeGenericMethod(type).Invoke(null, [app]);
 
-		return app;
+			return app;
+		}
 	}
 
 	private static void MapGroup<TGroup>(WebApplication app)

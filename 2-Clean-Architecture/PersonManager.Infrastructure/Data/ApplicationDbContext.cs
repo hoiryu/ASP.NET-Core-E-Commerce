@@ -56,12 +56,16 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 		// Gender 등 enum 을 문자열("Male")로 읽음
 		JsonSerializerOptions jsonOptions = new() { Converters = { new JsonStringEnumConverter() } };
 
-		List<CountrySeedRow> countries =
-			JsonSerializer.Deserialize<List<CountrySeedRow>>(countriesJsonData, jsonOptions) ?? [];
+		List<CountrySeedRow> countries = JsonSerializer.Deserialize<List<CountrySeedRow>>(
+			countriesJsonData,
+			jsonOptions
+		) ?? [];
 		List<UserSeedRow> users = JsonSerializer.Deserialize<List<UserSeedRow>>(usersJsonData, jsonOptions) ?? [];
 		// 같은 JSON 의 계정 값 (asp_net_users, users 와 같은 Id)
-		List<ApplicationUserSeedRow> accounts =
-			JsonSerializer.Deserialize<List<ApplicationUserSeedRow>>(usersJsonData, jsonOptions) ?? [];
+		List<ApplicationUserSeedRow> accounts = JsonSerializer.Deserialize<List<ApplicationUserSeedRow>>(
+			usersJsonData,
+			jsonOptions
+		) ?? [];
 
 		// Seed to countries
 		modelBuilder.Entity<Country>().HasData(countries);
