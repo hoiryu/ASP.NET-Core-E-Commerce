@@ -21,6 +21,7 @@ Api ──► Application ──► Domain
 | Infrastructure | DbContext, Configurations, Migrations, Gridify, Identity | EF 프로바이더·Gridify·Identity 는 여기서만. `SaveChangesAsync` 가 DB 제약 위반을 `ConflictException`/`ValidationException` 으로 변환 |
 | Api            | 엔드포인트, ProblemDetails, 현재 사용자, DI 조립          | 엔드포인트는 `ISender.Send` 만 호출. Infrastructure 타입은 DI 조립과 `MapIdentityApi` 에서만 |
 
+- .NET 11 / C# 15 최신 문법을 사용한다.
 - Repository·Unit of Work 없음. 핸들러가 `IApplicationDbContext` 를 직접 쓰고 `SaveChangesAsync` 를 한 번 호출한다.
 - 유스케이스 하나 = Command/Query + Handler 하나.
 - 포트(`Application/Common/Interfaces`) 구현: `IApplicationDbContext` → `Infrastructure/Data`, `IListQueryService` → `Infrastructure/Gridify`, `IIdentityService` → `Infrastructure/Identity`, `IUser` → `Api/Common`.
