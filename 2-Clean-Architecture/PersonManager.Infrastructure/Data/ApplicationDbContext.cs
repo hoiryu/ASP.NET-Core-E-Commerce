@@ -15,7 +15,7 @@ namespace PersonManager.Infrastructure.Data;
 /// 상속한 Users 는 Identity 계정(ApplicationUser)이라, Domain User 는 IApplicationDbContext.Users 로만 노출한다
 /// </summary>
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-	: IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options),
+	: IdentityDbContext<ApplicationUser, ApplicationRole, Guid>(options),
 		IApplicationDbContext
 {
 	DbSet<User> IApplicationDbContext.Users => Set<User>();
@@ -40,7 +40,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
 		// Identity 테이블 이름 (IdentityDbContext 가 AspNet* 로 직접 지정해 snake_case 규칙이 적용되지 않음)
 		modelBuilder.Entity<ApplicationUser>().ToTable("asp_net_users");
-		modelBuilder.Entity<IdentityRole<Guid>>().ToTable("asp_net_roles");
+		modelBuilder.Entity<ApplicationRole>().ToTable("asp_net_roles");
 		modelBuilder.Entity<IdentityRoleClaim<Guid>>().ToTable("asp_net_role_claims");
 		modelBuilder.Entity<IdentityUserRole<Guid>>().ToTable("asp_net_user_roles");
 		modelBuilder.Entity<IdentityUserClaim<Guid>>().ToTable("asp_net_user_claims");

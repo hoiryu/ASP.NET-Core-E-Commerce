@@ -67,7 +67,7 @@ public static class DependencyInjection
 				// 계정명 = email 이라 email 도 유일
 				options.User.RequireUniqueEmail = true;
 			})
-			.AddRoles<IdentityRole<Guid>>()
+			.AddRoles<ApplicationRole>()
 			.AddEntityFrameworkStores<ApplicationDbContext>()
 			.AddApiEndpoints(); // MapIdentityApi 가 쓰는 SignInManager·토큰 제공자·이메일 발송기(NoOp)
 
