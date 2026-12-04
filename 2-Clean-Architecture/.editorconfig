@@ -13,6 +13,10 @@ dotnet_diagnostic.IDE0005.severity = warning
 dotnet_style_namespace_match_folder = true:warning
 csharp_style_namespace_declarations = file_scoped:warning
 
+# DI 확장 메서드는 .NET 관례대로 Microsoft.Extensions.DependencyInjection 네임스페이스에 둔다
+[**/DependencyInjection.cs]
+dotnet_style_namespace_match_folder = false
+
 [*.{json,yaml,yml}]
 indent_style = tab
 indent_size = 4
